@@ -1,8 +1,8 @@
 * Detailed overview of the kernel function
-This document describes some of the data oriented algorithms used in the VPFEM library (Rahimi et al.).
+This document describes some of the data-oriented algorithms used in the VPFEM library (Rahimi et al. 2020).
 
 ** Casting the global displacement to element strain
-
+In this algorithm, the total strain in an element is determined using the deformation vector $[d]$ and the element strain matrix $[B]$. As the same element type was used for all three continuum spaces, the process is the same for all elements. Algorithm 1 shows the procedure for calculating the strain at each element. The input data of the procedure are the element number, the global displacement vector, and the element information such as the coordinates of the nodes and integration points. First, the displacement at each node of the element is extracted from the displacement vector. Then, the strain matrix $[B]$ of the element is calculated using the element information (Bathe 2006). The strain matrix is then multiplied by the element displacement vector to calculate the element strain $[\epsilon]$.
 
 
 
